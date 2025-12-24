@@ -1,20 +1,33 @@
 package com.tns.calculator.models;
 
-public class District {
+public enum District {
+    ADMIRALTEYSKIY("Адмиралтейский", 13.82, BuildingDensity.HIGH),
+    VASILEOSTROVSKIY("Василеостровский", 19.81, BuildingDensity.MEDIUM);
+
     private final String name;
     private final double area;
-    private final double handoverRate;
-    private final BuildingDensity buildingDensity;
+    private final BuildingDensity density;
 
-    public District(String name, double area, double handoverRate, BuildingDensity buildingDensity) {
+    District(String name, double area, BuildingDensity density) {
         this.name = name;
         this.area = area;
-        this.handoverRate = handoverRate;
-        this.buildingDensity = buildingDensity;
+        this.density = density;
     }
 
-    public String getName() { return name; }
-    public double getArea() { return area; }
-    public double getHandoverRate() { return handoverRate; }
-    public BuildingDensity getBuildingDensity() { return buildingDensity; }
+    public String getName() {
+        return name;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public BuildingDensity getDensity() {
+        return density;
+    }
+
+    @Override
+    public String toString() {
+        return name + " район (" + area + " км²)";
+    }
 }

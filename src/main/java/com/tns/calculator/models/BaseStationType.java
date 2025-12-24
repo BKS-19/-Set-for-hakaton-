@@ -1,42 +1,21 @@
 package com.tns.calculator.models;
 
-/**
- * Класс для хранения информации о типе базовой станции
- */
-public class BaseStationType {
-    private int id;
-    private String name;
-    private double coverageArea; // площадь покрытия в км²
-    private double frequency; // частота в Гц
-    private String antennaType; // тип антенны
-    private HandoverRange handoverRange; // диапазон хэндовера
-    private String standard; // стандарт связи (4G, 5G)
+public enum BaseStationType {
+    WOP_12ac_LR("Базовая станция WOP-12ac-LR", 8.91, 2600, "секторная", "12-18", "5G"),
+    CISCO_IW3702("Cisco IW3702-2E-UXK9", 6.17, 3200, "круговая", "14-20", "4G"),
+    LITEBEAM_5AC("LiteBeam 5AC-16-120", 4.19, 5000, "круговая", "11-19", "4G"),
+    UBIQUITI_UNIFI("Ubiquiti UniFi AC Mesh Pro", 2.18, 5200, "восьмерка", "16-20", "5G"),
+    CAMBIUM_ePMP("Cambium ePMP 1000 C050900A021A", 6.12, 2500, "секторная", "10-17", "5G");
 
-    public BaseStationType(int id, String name, double coverageArea, double frequency,
-                           String antennaType, HandoverRange handoverRange, String standard) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID должен быть положительным");
-        }
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Название БС не может быть пустым");
-        }
-        if (coverageArea <= 0) {
-            throw new IllegalArgumentException("Площадь покрытия должна быть положительной");
-        }
-        if (frequency <= 0) {
-            throw new IllegalArgumentException("Частота должна быть положительной");
-        }
-        if (antennaType == null || antennaType.trim().isEmpty()) {
-            throw new IllegalArgumentException("Тип антенны не может быть пустым");
-        }
-        if (handoverRange == null) {
-            throw new IllegalArgumentException("Диапазон хэндовера не может быть null");
-        }
-        if (standard == null || standard.trim().isEmpty()) {
-            throw new IllegalArgumentException("Стандарт не может быть пустым");
-        }
+    private final String name;
+    private final double coverageArea;
+    private final int frequency;
+    private final String antennaType;
+    private final String handoverRange;
+    private final String standard;
 
-        this.id = id;
+    BaseStationType(String name, double coverageArea, int frequency,
+                    String antennaType, String handoverRange, String standard) {
         this.name = name;
         this.coverageArea = coverageArea;
         this.frequency = frequency;
@@ -45,25 +24,37 @@ public class BaseStationType {
         this.standard = standard;
     }
 
-    // Геттеры
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public double getCoverageArea() { return coverageArea; }
-    public double getFrequency() { return frequency; }
-    public String getAntennaType() { return antennaType; }
-    public HandoverRange getHandoverRange() { return handoverRange; }
-    public String getStandard() { return standard; }
+    public String getName() {
+        return name;
+    }
 
-    // Для совместимости со старым кодом
-    public double getHandoverLimit() {
-        // Используем минимальное значение диапазона как критический порог
-        return handoverRange.getMinValue();
+    public double getCoverageArea() {
+        return coverageArea;
+    }
+
+    public int getFrequency() {
+        return frequency;
+    }
+
+    public String getAntennaType() {
+        return antennaType;
+    }
+
+    public String getHandoverRange() {
+        return handoverRange;
+    }
+
+    public String getStandard() {
+        return standard;
+    }
+
+    public double calculateEffectiveArea(BuildingDensity density) {
+        return coverageArea / density.getCoefficient();
     }
 
     @Override
     public String toString() {
-        return String.format("%d. %s (%.2f км², %.0f Гц, %s, хэндовер: %s, %s)",
-                id, name, coverageArea, frequency, antennaType,
-                handoverRange.toString(), standard);
+        return String.format("%s - %s (%.2f км², %d Гц, %s)",
+                name, standard, coverageArea, frequency, antennaType);
     }
 }

@@ -1,42 +1,31 @@
 package com.tns.calculator.models;
 
-/**
- * Класс для представления диапазона показателей хэндовера
- */
 public class HandoverRange {
-    private final double minValue;
-    private final double maxValue;
+    private final int min;
+    private final int max;
 
-    public HandoverRange(double minValue, double maxValue) {
-        if (minValue < 0 || maxValue < 0) {
-            throw new IllegalArgumentException("Показатели хэндовера не могут быть отрицательными");
+    public HandoverRange(int min, int max) {
+        if (min < 0 || max < 0 || min > max) {
+            throw new IllegalArgumentException("Некорректный диапазон хэндовера");
         }
-        if (minValue > maxValue) {
-            throw new IllegalArgumentException("Минимальное значение не может быть больше максимального");
-        }
-
-        this.minValue = minValue;
-        this.maxValue = maxValue;
+        this.min = min;
+        this.max = max;
     }
 
-    public double getMinValue() {
-        return minValue;
+    public int getMin() {
+        return min;
     }
 
-    public double getMaxValue() {
-        return maxValue;
+    public int getMax() {
+        return max;
     }
 
-    public double getAverage() {
-        return (minValue + maxValue) / 2.0;
-    }
-
-    public boolean isInRange(double value) {
-        return value >= minValue && value <= maxValue;
+    public double getOptimal() {
+        return (min + max) / 2.0;
     }
 
     @Override
     public String toString() {
-        return String.format("%.1f-%.1f", minValue, maxValue);
+        return min + "-" + max;
     }
 }
